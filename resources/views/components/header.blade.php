@@ -49,7 +49,7 @@
                 class="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight uppercase">
                 <img src="{{ $logoUrl }}" alt="Live Link Logo" class="h-11 w-auto object-contain">
                 <div>
-                    <span class="text-[#EF3D32]">LIVE</span>
+                    <span class="text-[#EF3D32]">LIFE</span>
                     <span class="text-gray-800">LINK</span>
                 </div>
             </a>
@@ -57,7 +57,7 @@
             {{-- Desktop Navigation Links --}}
             <ul class="hidden md:flex items-center gap-6 lg:gap-7 text-xs font-bold tracking-wider uppercase text-gray-700">
                 <li><a href="{{ url('/') }}" class="hover:text-[#EF3D32] transition">Home</a></li>
-                <li><a href="#" class="hover:text-[#EF3D32] transition">Request Blood</a></li>
+                <li><a href="{{ route('request-blood') }}" class="hover:text-[#EF3D32] transition">Request Blood</a></li>
                 <li><a href="#" class="hover:text-[#EF3D32] transition">Find Donors</a></li>
                 <li><a href="#" class="hover:text-[#EF3D32] transition">Campaigns</a></li>
                 <li class="h-4 w-px bg-gray-200" aria-hidden="true"></li>

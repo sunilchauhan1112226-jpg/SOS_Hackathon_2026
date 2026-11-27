@@ -405,67 +405,67 @@
 
             {{-- Right Column (7 cols): Contact Form --}}
             <div class="lg:col-span-7 bg-[#F8FAFC] border border-gray-100 rounded-md p-6 sm:p-10 shadow-xs">
-                <form action="#" method="POST" class="space-y-5">
-                    @csrf
+    <form action="{{ route('contact.submit') }}" method="POST" class="space-y-5">
+        @csrf
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                            <label for="name" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
-                                Full Name
-                            </label>
-                            <input type="text" id="name" name="name" required placeholder="Your full name"
-                                class="w-full bg-white border border-gray-200 rounded-sm px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-[#EF3D32] transition">
-                        </div>
-
-                        <div>
-                            <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
-                                Phone Number
-                            </label>
-                            <input type="tel" id="phone" name="phone" required placeholder="98XXXXXXXX"
-                                class="w-full bg-white border border-gray-200 rounded-sm px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-[#EF3D32] transition">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
-                                Email Address
-                            </label>
-                            <input type="email" id="email" name="email" placeholder="you@example.com"
-                                class="w-full bg-white border border-gray-200 rounded-sm px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-[#EF3D32] transition">
-                        </div>
-
-                        <div>
-                            <label for="subject" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
-                                Inquiry Type
-                            </label>
-                            <select id="subject" name="subject"
-                                class="w-full bg-white border border-gray-200 rounded-sm px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-[#EF3D32] transition">
-                                <option value="request">Urgent Blood Request</option>
-                                <option value="donate">Become a Blood Donor</option>
-                                <option value="campaign">Organize a Donation Camp</option>
-                                <option value="other">General Inquiry</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="message" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
-                            Message
-                        </label>
-                        <textarea id="message" name="message" rows="4" required
-                            placeholder="Include blood group, hospital name in Itahari, or your question..."
-                            class="w-full bg-white border border-gray-200 rounded-sm px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-[#EF3D32] transition"></textarea>
-                    </div>
-
-                    <div>
-                        <button type="submit"
-                            class="bg-[#EF3D32] hover:bg-[#d63228] text-white text-xs font-bold uppercase tracking-wider px-8 py-4 transition shadow-sm cursor-pointer">
-                            SEND MESSAGE
-                        </button>
-                    </div>
-                </form>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+                <label for="name" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                    Full Name
+                </label>
+                <input type="text" id="name" name="name" required placeholder="Your full name"
+                    class="w-full bg-white border border-gray-200 rounded-sm px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-[#EF3D32] transition">
             </div>
+
+            <div>
+                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                    Phone Number
+                </label>
+                <input type="tel" id="phone" name="phone" required placeholder="98XXXXXXXX"
+                    class="w-full bg-white border border-gray-200 rounded-sm px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-[#EF3D32] transition">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                    Email Address
+                </label>
+                <input type="email" id="email" name="email" placeholder="you@example.com"
+                    class="w-full bg-white border border-gray-200 rounded-sm px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-[#EF3D32] transition">
+            </div>
+
+            <div>
+                <label for="subject" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                    Inquiry Type
+                </label>
+                <select id="subject" name="subject"
+                    class="w-full bg-white border border-gray-200 rounded-sm px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-[#EF3D32] transition">
+                    <option value="request">Urgent Blood Request</option>
+                    <option value="donate">Become a Blood Donor</option>
+                    <option value="campaign">Organize a Donation Camp</option>
+                    <option value="other">General Inquiry</option>
+                </select>
+            </div>
+        </div>
+
+        <div>
+            <label for="message" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+                Message
+            </label>
+            <textarea id="message" name="message" rows="4" required
+                placeholder="Include blood group, hospital name in Itahari, or your question..."
+                class="w-full bg-white border border-gray-200 rounded-sm px-4 py-3 text-sm text-gray-800 focus:outline-none focus:border-[#EF3D32] transition"></textarea>
+        </div>
+
+        <div>
+            <button type="submit"
+                class="bg-[#EF3D32] hover:bg-[#d63228] text-white text-xs font-bold uppercase tracking-wider px-8 py-4 transition shadow-sm cursor-pointer">
+                SEND MESSAGE
+            </button>
+        </div>
+    </form>
+</div>
 
         </div>
     </div>

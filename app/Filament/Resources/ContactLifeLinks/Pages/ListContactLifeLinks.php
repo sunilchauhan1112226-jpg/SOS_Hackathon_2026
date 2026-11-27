@@ -3,18 +3,9 @@
 namespace App\Filament\Resources\ContactLifeLinks\Pages;
 
 use App\Filament\Resources\ContactLifeLinks\ContactLifeLinkResource;
-use Filament\Actions;
-use Filament\Resources\Pages\ViewRecord;
+use Filament\Resources\Pages\ListRecords;
 
-class ViewContactLifeLink extends ViewRecord
+class ListContactLifeLinks extends ListRecords
 {
     protected static string $resource = ContactLifeLinkResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            Actions\EditAction::make(),
-            Actions\DeleteAction::make(),
-        ];
-    }
 }

@@ -24,7 +24,7 @@
                     class="inline-flex items-center gap-3 text-2xl font-extrabold tracking-tight uppercase">
                     <img src="{{ $logoUrl }}" alt="Live Link Logo" class="h-12 w-auto object-contain">
                     <div>
-                        <span class="text-[#EF3D32]">LIVE</span>
+                        <span class="text-[#EF3D32]">LIFE</span>
                         <span class="text-gray-800">LINK</span>
                     </div>
                 </a>

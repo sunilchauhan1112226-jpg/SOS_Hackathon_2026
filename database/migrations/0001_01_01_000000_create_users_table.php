@@ -14,11 +14,19 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('phone')->nullable();
+            $table->string('role')->default('seeker'); // donor | seeker | hospital
+            $table->string('status')->default('active'); // pending | active | rejected | suspended
+            $table->string('city')->nullable();
+            $table->decimal('latitude', 10, 7)->nullable();
+            $table->decimal('longitude', 10, 7)->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
+            $table->index(['role', 'status']);
+            $table->index('city');
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

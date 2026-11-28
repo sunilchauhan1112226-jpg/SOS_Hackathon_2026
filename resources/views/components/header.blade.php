@@ -1,8 +1,9 @@
 @props([
     'address' => 'Itahari, Nepal',
     'phone' => '9700319394 / 9810419394',
-    'logoUrl' => 'https://png.pngtree.com/png-vector/20221030/ourmid/pngtree-blood-logo-vector-icon-isolated-medicine-medical-vector-png-image_39814492.png',
+    'logoUrl' => 'imgs/logo.png',
 ])
+
 
 <header class="w-full shadow-sm sticky top-0 z-40">
     {{-- Top Red Info Bar (Hidden on mobile/tablet so there is no empty red bar, visible on lg+) --}}
@@ -47,7 +48,7 @@
             {{-- Brand Logo --}}
             <a href="{{ url('/') }}"
                 class="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight uppercase">
-                <img src="{{ $logoUrl }}" alt="Live Link Logo" class="h-11 w-auto object-contain">
+                <img src="{{ asset($logoUrl) }}" alt="Live Link Logo" class="h-11 w-auto object-contain">
                 <div>
                     <span class="text-[#EF3D32]">LIFE</span>
                     <span class="text-gray-800">LINK</span>
@@ -56,18 +57,34 @@
 
             {{-- Desktop Navigation Links --}}
             <ul class="hidden md:flex items-center gap-6 lg:gap-7 text-xs font-bold tracking-wider uppercase text-gray-700">
-                <li><a href="{{ url('/') }}" class="hover:text-[#EF3D32] transition">Home</a></li>
-                <li><a href="{{ route('request-blood') }}" class="hover:text-[#EF3D32] transition">Request Blood</a></li>
-                <li><a href="#" class="hover:text-[#EF3D32] transition">Find Donors</a></li>
-                <li><a href="#" class="hover:text-[#EF3D32] transition">Campaigns</a></li>
+                <li><a href="{{ route('home') }}" class="transition {{ request()->routeIs('home') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Home</a></li>
+                <li><a href="{{ route('request-blood') }}" class="transition {{ request()->routeIs('request-blood') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Request Blood</a></li>
+                <li><a href="{{ route('blog') }}" class="hover:text-[#EF3D32] transition {{ request()->routeIs('blog') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Blog</a></li>
                 <li class="h-4 w-px bg-gray-200" aria-hidden="true"></li>
-                <li><a href="#" class="hover:text-[#EF3D32] transition">Sign In</a></li>
-                <li>
-                    <a href="#"
-                        class="inline-block bg-[#EF3D32] hover:bg-[#d63228] text-white px-4 py-2.5 rounded-sm transition shadow-xs">
-                        Become a Donor
-                    </a>
-                </li>
+                @guest
+                    <li><a href="{{ route('receiver.login') }}" class="hover:text-[#EF3D32] transition">Sign In</a></li>
+                    <li>
+                        <a href="#"
+                            class="inline-block bg-[#EF3D32] hover:bg-[#d63228] text-white px-4 py-2.5 rounded-sm transition shadow-xs">
+                            Become a Donor
+                        </a>
+                    </li>
+                @endguest
+                @auth
+                    <li>
+                        @if (auth()->user()->isSeeker())
+                            <a href="{{ route('receiver.dashboard') }}" class="hover:text-[#EF3D32] transition">My Dashboard</a>
+                        @else
+                            <a href="#" class="hover:text-[#EF3D32] transition">Profile</a>
+                        @endif
+                    </li>
+                    <li>
+                        <form method="POST" action="{{ route('receiver.logout') }}" class="inline">
+                            @csrf
+                            <button type="submit" class="hover:text-[#EF3D32] transition">Logout</button>
+                        </form>
+                    </li>
+                @endauth
             </ul>
 
             {{-- Mobile Menu Button --}}
@@ -81,19 +98,35 @@
         {{-- Mobile Dropdown Menu (Synced with Desktop Links) --}}
         <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-5 shadow-md">
             <ul class="flex flex-col space-y-2 text-xs font-bold tracking-wider uppercase text-gray-700">
-                <li><a href="{{ url('/') }}" class="block py-2 hover:text-[#EF3D32] transition">Home</a></li>
-                <li><a href="#" class="block py-2 hover:text-[#EF3D32] transition">Request Blood</a></li>
-                <li><a href="#" class="block py-2 hover:text-[#EF3D32] transition">Find Donors</a></li>
-                <li><a href="#" class="block py-2 hover:text-[#EF3D32] transition">Campaigns</a></li>
-                <li class="pt-2 border-t border-gray-100">
-                    <a href="#" class="block py-2 hover:text-[#EF3D32] transition">Sign In</a>
-                </li>
-                <li>
-                    <a href="#"
-                        class="block text-center bg-[#EF3D32] hover:bg-[#d63228] text-white py-3 rounded-sm transition">
-                        Become a Donor
-                    </a>
-                </li>
+                <li><a href="{{ route('home') }}" class="block py-2 transition {{ request()->routeIs('home') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Home</a></li>
+                <li><a href="{{ route('request-blood') }}" class="block py-2 transition {{ request()->routeIs('request-blood') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Request Blood</a></li>
+                <li><a href="{{ route('blog') }}" class="block py-2 hover:text-[#EF3D32] transition {{ request()->routeIs('blog') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Blog</a></li>
+                @guest
+                    <li class="pt-2 border-t border-gray-100">
+                        <a href="{{ route('receiver.login') }}" class="block py-2 hover:text-[#EF3D32] transition">Sign In</a>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="block text-center bg-[#EF3D32] hover:bg-[#d63228] text-white py-3 rounded-sm transition">
+                            Become a Donor
+                        </a>
+                    </li>
+                @endguest
+                @auth
+                    <li class="pt-2 border-t border-gray-100">
+                        @if (auth()->user()->isSeeker())
+                            <a href="{{ route('receiver.dashboard') }}" class="block py-2 hover:text-[#EF3D32] transition">My Dashboard</a>
+                        @else
+                            <a href="#" class="block py-2 hover:text-[#EF3D32] transition">Profile</a>
+                        @endif
+                    </li>
+                    <li>
+                        <form method="POST" action="{{ route('receiver.logout') }}">
+                            @csrf
+                            <button type="submit" class="block py-2 hover:text-[#EF3D32] transition">Logout</button>
+                        </form>
+                    </li>
+                @endauth
             </ul>
         </div>
     </nav>

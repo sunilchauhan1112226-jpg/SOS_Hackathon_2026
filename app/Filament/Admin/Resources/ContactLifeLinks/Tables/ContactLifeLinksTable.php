@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Resources\ContactLifeLinks\Tables;
+namespace App\Filament\Admin\Resources\ContactLifeLinks\Tables;
 
-use App\Filament\Resources\ContactLifeLinks\ContactLifeLinkResource;
+use App\Filament\Admin\Resources\ContactLifeLinks\ContactLifeLinkResource;
 use App\Models\ContactLifeLink;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;

@@ -1,6 +1,5 @@
 @props([
-    'logoUrl' =>
-        'https://png.pngtree.com/png-vector/20221030/ourmid/pngtree-blood-logo-vector-icon-isolated-medicine-medical-vector-png-image_39814492.png',
+    'logoUrl' => 'imgs/logo.png',
     'description' =>
         'Live Link connects voluntary blood donors with patients and hospitals in need across Itahari and surrounding communities. Dedicated to saving lives through timely blood donation drives, emergency donor matching, and community health awareness.',
     'donateUrl' => '#',
@@ -22,7 +21,7 @@
                 {{-- Brand Logo --}}
                 <a href="{{ url('/') }}"
                     class="inline-flex items-center gap-3 text-2xl font-extrabold tracking-tight uppercase">
-                    <img src="{{ $logoUrl }}" alt="Live Link Logo" class="h-12 w-auto object-contain">
+                    <img src="{{ asset($logoUrl) }}" alt="Live Link Logo" class="h-12 w-auto object-contain">
                     <div>
                         <span class="text-[#EF3D32]">LIFE</span>
                         <span class="text-gray-800">LINK</span>
@@ -117,8 +116,8 @@
                 <div class="w-full h-40 rounded-lg overflow-hidden border border-gray-200 shadow-xs">
                     <iframe
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3565.5590154106926!2d87.26907760429194!3d26.66259835116694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ef6c66e80fbfa9%3A0x38094d1a7c974283!2sItahari%2C%20Koshi%20Province!5e0!3m2!1sen!2snp!4v1795770760374!5m2!1sen!2snp"
-                        width="600" height="450" style="border:0;" class="grayscale" allowfullscreen="" loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        width="600" height="450" style="border:0;" class="grayscale" allowfullscreen=""
+                        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
             </div>
 

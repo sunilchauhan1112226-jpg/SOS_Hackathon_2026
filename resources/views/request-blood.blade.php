@@ -93,7 +93,19 @@
             <h2 class="text-2xl font-extrabold text-gray-900 mb-3">Submit Blood Requisition</h2>
             <div class="w-10 h-1 bg-[#EF3D32] mb-6"></div>
 
-            <form action="#" method="POST" class="space-y-4">
+            @if (session('success'))
+                <div class="mb-4 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 text-xs font-semibold rounded-sm">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            @if ($errors->any())
+                <div class="mb-4 bg-red-50 border border-red-200 text-[#EF3D32] px-4 py-3 text-xs font-semibold rounded-sm">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+
+            <form action="{{ route('request-blood.store') }}" method="POST" class="space-y-4">
                 @csrf
 
                 {{-- Blood Group --}}
@@ -158,9 +170,25 @@
                         class="w-full border border-gray-200 rounded-sm px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#EF3D32]"></textarea>
                 </div>
 
-                <button type="submit" class="bg-[#EF3D32] hover:bg-[#d63228] text-white text-xs font-bold uppercase tracking-wider px-7 py-3.5 transition cursor-pointer">
-                    SUBMIT REQUEST
-                </button>
+                @if (auth()->check() && auth()->user()->isSeeker())
+                    <button type="submit" class="bg-[#EF3D32] hover:bg-[#d63228] text-white text-xs font-bold uppercase tracking-wider px-7 py-3.5 transition cursor-pointer">
+                        SUBMIT REQUEST
+                    </button>
+                @else
+                    <div class="p-4 bg-amber-50 border border-amber-200 rounded-sm flex flex-wrap items-center justify-between gap-3">
+                        <p class="text-xs font-semibold text-amber-900">
+                            Sign in with a Receiver account to submit a blood request.
+                        </p>
+                        <div class="flex items-center gap-2">
+                            <a href="{{ route('receiver.login') }}" class="bg-[#EF3D32] hover:bg-[#d63228] text-white text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-sm">
+                                Sign In
+                            </a>
+                            <a href="{{ route('receiver.register') }}" class="border border-gray-300 bg-white hover:border-gray-800 text-gray-800 text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-sm">
+                                Register
+                            </a>
+                        </div>
+                    </div>
+                @endif
             </form>
         </div>
 
@@ -200,6 +228,102 @@
 
     </div>
 </section>
+<section class="w-full bg-white py-16 px-4 sm:px-6 lg:px-8 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+        {{-- Left Column (7 cols): Blood Type Compatibility Table --}}
+        <div class="lg:col-span-7">
+            <p class="text-xs font-bold tracking-[0.15em] uppercase text-[#EF3D32] mb-2">
+                DONOR MATCHING GUIDE
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+                Blood Type Compatibility
+            </h2>
+            <div class="w-10 h-1 bg-[#EF3D32] mb-4"></div>
+            <p class="text-sm text-gray-500 mb-6">
+                If your exact blood type is unavailable, check which compatible donor groups can safely transfuse after hospital cross-matching.
+            </p>
+
+            <div class="overflow-x-auto border border-gray-200">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-gray-900 text-white text-xs uppercase tracking-wider">
+                            <th class="py-3.5 px-4 font-bold">Patient Type</th>
+                            <th class="py-3.5 px-4 font-bold">Can Receive From</th>
+                            <th class="py-3.5 px-4 font-bold">Can Donate To</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 text-gray-700">
+                        @foreach ([
+                            ['A+', 'A+, A-, O+, O-', 'A+, AB+'],
+                            ['A-', 'A-, O-', 'A+, A-, AB+, AB-'],
+                            ['B+', 'B+, B-, O+, O-', 'B+, AB+'],
+                            ['B-', 'B-, O-', 'B+, B-, AB+, AB-'],
+                            ['AB+', 'All Blood Types (Universal Recipient)', 'AB+'],
+                            ['AB-', 'AB-, A-, B-, O-', 'AB+, AB-'],
+                            ['O+', 'O+, O-', 'O+, A+, B+, AB+'],
+                            ['O-', 'O- Only', 'All Blood Types (Universal Donor)'],
+                        ] as [$type, $receive, $donate])
+                            <tr class="hover:bg-red-50/40 transition">
+                                <td class="py-3 px-4 font-extrabold text-[#EF3D32]">{{ $type }}</td>
+                                <td class="py-3 px-4 font-medium">{{ $receive }}</td>
+                                <td class="py-3 px-4 text-gray-500">{{ $donate }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {{-- Right Column (5 cols): Nearby Blood Banks in Koshi Province --}}
+        <div class="lg:col-span-5">
+            <p class="text-xs font-bold tracking-[0.15em] uppercase text-[#EF3D32] mb-2">
+                REGIONAL CENTERS
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+                Nearby Blood Banks
+            </h2>
+            <div class="w-10 h-1 bg-[#EF3D32] mb-4"></div>
+            <p class="text-sm text-gray-500 mb-6">
+                Major blood transfusion centers serving Itahari and neighboring cities:
+            </p>
+
+            <div class="space-y-4">
+                @foreach ([
+                    [
+                        'name' => 'Nepal Red Cross Blood Transfusion Service',
+                        'city' => 'Itahari / Sunsari Sub-Branch',
+                        'hours' => '24/7 Emergency Service',
+                    ],
+                    [
+                        'name' => 'BPKIHS Blood Bank',
+                        'city' => 'Ghopa, Dharan (17 km from Itahari)',
+                        'hours' => '24/7 Hospital Blood Bank',
+                    ],
+                    [
+                        'name' => 'Regional Blood Transfusion Center (NRCS)',
+                        'city' => 'Rangeli Road, Biratnagar (23 km from Itahari)',
+                        'hours' => '24/7 Component & Whole Blood',
+                    ],
+                ] as $bank)
+                    <div class="bg-[#F8FAFC] border border-gray-200 p-5">
+                        <h3 class="text-base font-bold text-gray-900 mb-1">{{ $bank['name'] }}</h3>
+                        <p class="text-xs text-gray-600 flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-location-dot text-[#EF3D32]"></i>
+                            <span>{{ $bank['city'] }}</span>
+                        </p>
+                        <p class="text-xs text-emerald-700 font-semibold flex items-center gap-2">
+                            <i class="fa-regular fa-clock"></i>
+                            <span>{{ $bank['hours'] }}</span>
+                        </p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+    </div>
+</section>
+
 
         </main>
     </x-layout>

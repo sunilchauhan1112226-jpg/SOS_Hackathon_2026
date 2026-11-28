@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Resources\ContactLifeLinks\Pages;
+namespace App\Filament\Admin\Resources\ContactLifeLinks\Pages;
 
-use App\Filament\Resources\ContactLifeLinks\ContactLifeLinkResource;
+use App\Filament\Admin\Resources\ContactLifeLinks\ContactLifeLinkResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ViewRecord;
 

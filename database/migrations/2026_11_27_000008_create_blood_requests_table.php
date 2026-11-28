@@ -10,35 +10,21 @@ return new class extends Migration
     {
         Schema::create('blood_requests', function (Blueprint $table) {
             $table->id();
-
             $table->foreignId('requester_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignId('hospital_id')->nullable()
-                ->constrained('hospital_profiles')->nullOnDelete();
 
+            $table->string('blood_group', 5); // A+, A-, B+, B-, O+, O-, AB+, AB-
             $table->string('patient_name');
-            $table->string('blood_group', 3);
-            $table->unsignedInteger('units_needed');
-            $table->string('urgency')->default('medium'); // low|medium|high|critical
-
-            $table->date('needed_by_date');
-            $table->string('city');
-            $table->decimal('latitude', 10, 7)->nullable();
-            $table->decimal('longitude', 10, 7)->nullable();
-
-            $table->string('hospital_name_free_text')->nullable();
-            $table->string('contact_phone');
+            $table->unsignedTinyInteger('units')->default(1); // 1, 2, 3+
+            $table->string('hospital');
+            $table->string('contact_phone', 20);
+            $table->string('urgency')->default('critical'); // critical|urgent|scheduled
             $table->text('notes')->nullable();
-
-            $table->string('status')->default('pending');
-
-            $table->timestamp('matched_at')->nullable();
-            $table->timestamp('fulfilled_at')->nullable();
+            $table->string('status')->default('open'); // open|fulfilled|cancelled
 
             $table->timestamps();
 
-            $table->index(['status', 'blood_group']);
-            $table->index('city');
-            $table->index('needed_by_date');
+            $table->index(['blood_group', 'status']);
+            $table->index('requester_id');
         });
     }
 

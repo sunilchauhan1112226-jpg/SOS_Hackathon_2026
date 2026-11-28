@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Filament\Resources\ContactLifeLinks;
+namespace App\Filament\Admin\Resources\ContactLifeLinks;
 
-use App\Filament\Resources\ContactLifeLinks\Pages\EditContactLifeLink;
-use App\Filament\Resources\ContactLifeLinks\Pages\ListContactLifeLinks;
-use App\Filament\Resources\ContactLifeLinks\Pages\ViewContactLifeLink;
-use App\Filament\Resources\ContactLifeLinks\Schemas\ContactLifeLinkForm;
-use App\Filament\Resources\ContactLifeLinks\Tables\ContactLifeLinksTable;
+use App\Filament\Admin\Resources\ContactLifeLinks\Pages\EditContactLifeLink;
+use App\Filament\Admin\Resources\ContactLifeLinks\Pages\ListContactLifeLinks;
+use App\Filament\Admin\Resources\ContactLifeLinks\Pages\ViewContactLifeLink;
+use App\Filament\Admin\Resources\ContactLifeLinks\Schemas\ContactLifeLinkForm;
+use App\Filament\Admin\Resources\ContactLifeLinks\Tables\ContactLifeLinksTable;
+use App\Filament\Resources\ContactLifeLinks\Tables\ContactLifeLinksTable as TablesContactLifeLinksTable;
 use App\Models\ContactLifeLink;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -40,7 +41,7 @@ class ContactLifeLinkResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return ContactLifeLinksTable::configure($table);
+        return ContactLifeLinksTable ::configure($table);
     }
 
     public static function getPages(): array

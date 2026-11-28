@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Resources\ContactLifeLinks\Schemas;
+namespace App\Filament\Admin\Resources\ContactLifeLinks\Schemas;
 
-use App\Filament\Resources\ContactLifeLinks\ContactLifeLinkResource;
+use App\Filament\Admin\Resources\ContactLifeLinks\ContactLifeLinkResource;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;

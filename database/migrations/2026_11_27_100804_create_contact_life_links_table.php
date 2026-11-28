@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('phone', 20);
             $table->string('email')->nullable();
             $table->string('subject')->default('other');
-            $table->text('message');
+            $table->longText('message');
             $table->timestamps();
         });
     }

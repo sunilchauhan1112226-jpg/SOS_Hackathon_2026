@@ -64,8 +64,8 @@
                 @guest
                     <li><a href="{{ route('receiver.login') }}" class="hover:text-[#EF3D32] transition {{ request()->routeIs('receiver.login') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Sign In</a></li>
                     <li>
-                        <a href="#"
-                            class="inline-block bg-[#EF3D32] hover:bg-[#d63228] text-white px-4 py-2.5 rounded-sm transition shadow-xs">
+                        <a href="{{ route('donor.register') }}"
+                            class="inline-block bg-[#EF3D32] hover:bg-[#d63228] text-white px-4 py-2.5 rounded-sm transition shadow-xs {{ request()->routeIs('donor.register') ? 'ring-2 ring-[#EF3D32]/40' : '' }}">
                             Become a Donor
                         </a>
                     </li>
@@ -74,14 +74,16 @@
                     <li>
                         @if (auth()->user()->isSeeker())
                             <a href="{{ route('receiver.dashboard') }}" class="hover:text-[#EF3D32] transition {{ request()->routeIs('receiver.dashboard') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">My Dashboard</a>
+                        @elseif (auth()->user()->isDonor())
+                            <a href="{{ route('donor.dashboard') }}" class="hover:text-[#EF3D32] transition {{ request()->routeIs('donor.dashboard') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Donor Dashboard</a>
                         @else
                             <a href="#" class="hover:text-[#EF3D32] transition">Profile</a>
                         @endif
                     </li>
                     <li>
-                        <form method="POST" action="{{ route('receiver.logout') }}" class="inline">
+                        <form method="POST" action="{{ auth()->user()->isDonor() ? route('donor.logout') : route('receiver.logout') }}" class="inline">
                             @csrf
-                            <button type="submit" class="hover:text-[#EF3D32] transition">Logout</button>
+                            <button type="submit" class="hover:text-[#EF3D32] transition cursor-pointer">Logout</button>
                         </form>
                     </li>
                 @endauth
@@ -106,7 +108,7 @@
                         <a href="{{ route('receiver.login') }}" class="block py-2 transition {{ request()->routeIs('receiver.login') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Sign In</a>
                     </li>
                     <li>
-                        <a href="#"
+                        <a href="{{ route('donor.register') }}"
                             class="block text-center bg-[#EF3D32] hover:bg-[#d63228] text-white py-3 rounded-sm transition">
                             Become a Donor
                         </a>
@@ -116,14 +118,16 @@
                     <li class="pt-2 border-t border-gray-100">
                         @if (auth()->user()->isSeeker())
                             <a href="{{ route('receiver.dashboard') }}" class="block py-2 hover:text-[#EF3D32] transition {{ request()->routeIs('receiver.dashboard') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">My Dashboard</a>
+                        @elseif (auth()->user()->isDonor())
+                            <a href="{{ route('donor.dashboard') }}" class="block py-2 hover:text-[#EF3D32] transition {{ request()->routeIs('donor.dashboard') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Donor Dashboard</a>
                         @else
                             <a href="#" class="block py-2 hover:text-[#EF3D32] transition">Profile</a>
                         @endif
                     </li>
                     <li>
-                        <form method="POST" action="{{ route('receiver.logout') }}">
+                        <form method="POST" action="{{ auth()->user()->isDonor() ? route('donor.logout') : route('receiver.logout') }}">
                             @csrf
-                            <button type="submit" class="block py-2 hover:text-[#EF3D32] transition">Logout</button>
+                            <button type="submit" class="block py-2 hover:text-[#EF3D32] transition cursor-pointer">Logout</button>
                         </form>
                     </li>
                 @endauth

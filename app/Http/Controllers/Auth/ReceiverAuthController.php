@@ -14,10 +14,6 @@ use Laravel\Socialite\Facades\Socialite;
 
 class ReceiverAuthController extends Controller
 {
-    /* ------------------------------------------------------------------ */
-    /*  Email + password                                                    */
-    /* ------------------------------------------------------------------ */
-
     public function showLogin()
     {
         return view('auth.receiver');
@@ -108,10 +104,6 @@ class ReceiverAuthController extends Controller
         return redirect()->route('receiver.login');
     }
 
-    /* ------------------------------------------------------------------ */
-    /*  Google OAuth                                                        */
-    /* ------------------------------------------------------------------ */
-
     public function redirectToGoogle()
     {
         /** @var \Laravel\Socialite\Two\AbstractProvider $provider */
@@ -184,3 +176,4 @@ class ReceiverAuthController extends Controller
         return redirect()->intended(route('receiver.dashboard'));
     }
 }
+

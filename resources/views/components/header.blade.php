@@ -62,7 +62,7 @@
                 <li><a href="{{ route('blog') }}" class="hover:text-[#EF3D32] transition {{ request()->routeIs('blog') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Blog</a></li>
                 <li class="h-4 w-px bg-gray-200" aria-hidden="true"></li>
                 @guest
-                    <li><a href="{{ route('receiver.login') }}" class="hover:text-[#EF3D32] transition">Sign In</a></li>
+                    <li><a href="{{ route('receiver.login') }}" class="hover:text-[#EF3D32] transition {{ request()->routeIs('receiver.login') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Sign In</a></li>
                     <li>
                         <a href="#"
                             class="inline-block bg-[#EF3D32] hover:bg-[#d63228] text-white px-4 py-2.5 rounded-sm transition shadow-xs">
@@ -73,7 +73,7 @@
                 @auth
                     <li>
                         @if (auth()->user()->isSeeker())
-                            <a href="{{ route('receiver.dashboard') }}" class="hover:text-[#EF3D32] transition">My Dashboard</a>
+                            <a href="{{ route('receiver.dashboard') }}" class="hover:text-[#EF3D32] transition {{ request()->routeIs('receiver.dashboard') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">My Dashboard</a>
                         @else
                             <a href="#" class="hover:text-[#EF3D32] transition">Profile</a>
                         @endif
@@ -103,7 +103,7 @@
                 <li><a href="{{ route('blog') }}" class="block py-2 hover:text-[#EF3D32] transition {{ request()->routeIs('blog') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Blog</a></li>
                 @guest
                     <li class="pt-2 border-t border-gray-100">
-                        <a href="{{ route('receiver.login') }}" class="block py-2 hover:text-[#EF3D32] transition">Sign In</a>
+                        <a href="{{ route('receiver.login') }}" class="block py-2 transition {{ request()->routeIs('receiver.login') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Sign In</a>
                     </li>
                     <li>
                         <a href="#"
@@ -115,7 +115,7 @@
                 @auth
                     <li class="pt-2 border-t border-gray-100">
                         @if (auth()->user()->isSeeker())
-                            <a href="{{ route('receiver.dashboard') }}" class="block py-2 hover:text-[#EF3D32] transition">My Dashboard</a>
+                            <a href="{{ route('receiver.dashboard') }}" class="block py-2 hover:text-[#EF3D32] transition {{ request()->routeIs('receiver.dashboard') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">My Dashboard</a>
                         @else
                             <a href="#" class="block py-2 hover:text-[#EF3D32] transition">Profile</a>
                         @endif

@@ -59,7 +59,7 @@ class DonorProfile extends Model
             ->withTimestamps();
     }
 
-    /* ---------- Scopes (used by the matching service) ---------- */
+    /* ---------- Scopes ---------- */
 
     public function scopeAvailable(Builder $q): Builder
     {
@@ -76,9 +76,9 @@ class DonorProfile extends Model
         return $q->whereIn('blood_group', BloodGroup::values($groups));
     }
 
-    /** Only donors whose user account is approved/active. */
+    /** FIXED: was 'approved', which is not a valid status. */
     public function scopeApproved(Builder $q): Builder
     {
-        return $q->whereHas('user', fn ($u) => $u->where('status', 'approved'));
+        return $q->whereHas('user', fn ($u) => $u->where('status', 'active'));
     }
 }

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Hospital\Resources\DonorRequestResource\Pages;
+namespace App\Filament\Hospital\Resources\DonorRequests\Pages;
 
-use App\Filament\Hospital\Resources\DonorRequestResource;
+use App\Filament\Hospital\Resources\DonorRequests\DonorRequestResource;
 use Filament\Resources\Pages\ListRecords;
 
 class ListDonorRequests extends ListRecords

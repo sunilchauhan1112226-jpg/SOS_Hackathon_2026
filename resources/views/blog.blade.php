@@ -67,7 +67,7 @@
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
     <!-- Left Content: Blog Posts Grid (8 columns on desktop) -->
-    <div class="lg:col-span-8 order-2 lg:order-1">
+    <div id="blogs-section" class="lg:col-span-8 order-2 lg:order-1">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
         <!-- Single Static Blog Card (Loop this block dynamically) -->

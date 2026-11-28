@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Hospital\Resources;
+namespace App\Filament\Hospital\Resources\DonorRequests;
 
-use App\Filament\Hospital\Resources\DonorRequestResource\Pages\ListDonorRequests;
+use App\Filament\Hospital\Resources\DonorRequests\Pages\ListDonorRequests;
 use App\Models\HospitalDonar;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -23,7 +23,21 @@ class DonorRequestResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserPlus;
 
+    protected static ?string $modelLabel = 'Donor Request';
+
+    protected static ?string $pluralModelLabel = 'Donor Requests';
+
     public static function canCreate(): bool
+    {
+        return false;
+    }
+
+    public static function canEdit($record): bool
+    {
+        return false;
+    }
+
+    public static function canDelete($record): bool
     {
         return false;
     }
@@ -44,33 +58,46 @@ class DonorRequestResource extends Resource
                 TextColumn::make('donorProfile.user.name')
                     ->label('Donor Name')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->placeholder('Unknown'),
+
                 TextColumn::make('donorProfile.blood_group')
                     ->label('Blood Group')
-                    ->badge(),
+                    ->badge()
+                    ->color('danger'),
+
                 TextColumn::make('donorProfile.user.phone')
-                    ->label('Phone'),
+                    ->label('Phone')
+                    ->searchable()
+                    ->placeholder('—'),
+
                 TextColumn::make('donorProfile.user.city')
-                    ->label('City'),
+                    ->label('City')
+                    ->placeholder('—'),
+
                 TextColumn::make('notes')
                     ->label('Message')
-                    ->limit(40),
+                    ->limit(40)
+                    ->tooltip(fn (HospitalDonar $record) => $record->notes),
+
                 TextColumn::make('status')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn (?string $state): string => match ($state) {
                         'accepted' => 'success',
                         'declined' => 'danger',
-                        default    => 'warning',
+                        default => 'warning',
                     }),
+
                 TextColumn::make('created_at')
                     ->label('Requested At')
-                    ->dateTime()
+                    ->dateTime('M d, Y h:i A')
                     ->sortable(),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 SelectFilter::make('status')
                     ->options([
-                        'pending'  => 'Pending',
+                        'pending' => 'Pending',
                         'accepted' => 'Accepted',
                         'declined' => 'Declined',
                     ])
@@ -82,16 +109,24 @@ class DonorRequestResource extends Resource
                     ->icon(Heroicon::OutlinedCheckCircle)
                     ->color('success')
                     ->requiresConfirmation()
+                    ->modalHeading('Approve donor request')
+                    ->modalDescription('Are you sure you want to approve this donor request?')
                     ->visible(fn (HospitalDonar $record): bool => $record->status === 'pending')
                     ->action(function (HospitalDonar $record): void {
-                        $record->update(['status' => 'accepted']);
-                        $record->donorProfile->user->update(['status' => 'active']);
+                        $record->update([
+                            'status' => 'accepted',
+                        ]);
+
+                        $record->donorProfile?->user?->update([
+                            'status' => 'active',
+                        ]);
                     }),
 
                 Action::make('decline')
                     ->label('Decline')
                     ->icon(Heroicon::OutlinedXCircle)
                     ->color('danger')
+                    ->requiresConfirmation()
                     ->form([
                         Textarea::make('notes')
                             ->label('Reason for declining (optional)')
@@ -101,7 +136,9 @@ class DonorRequestResource extends Resource
                     ->action(function (HospitalDonar $record, array $data): void {
                         $record->update([
                             'status' => 'declined',
-                            'notes'  => $data['notes'] ?? $record->notes,
+                            'notes' => filled($data['notes'] ?? null)
+                                ? $data['notes']
+                                : $record->notes,
                         ]);
                     }),
             ]);

@@ -30,12 +30,21 @@ class HospitalPanelProvider extends PanelProvider
             ->colors([
                 'primary' => '#EF3D32',
             ])
-            ->discoverResources(in: app_path('Filament/Hospital/Resources'), for: 'App\\Filament\\Hospital\\Resources')
-            ->discoverPages(in: app_path('Filament/Hospital/Pages'), for: 'App\\Filament\\Hospital\\Pages')
+            ->discoverResources(
+                in: app_path('Filament/Hospital/Resources'),
+                for: 'App\\Filament\\Hospital\\Resources'
+            )
+            ->discoverPages(
+                in: app_path('Filament/Hospital/Pages'),
+                for: 'App\\Filament\\Hospital\\Pages'
+            )
             ->pages([
                 Pages\Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Hospital/Widgets'), for: 'App\\Filament\\Hospital\\Widgets')
+            ->discoverWidgets(
+                in: app_path('Filament/Hospital/Widgets'),
+                for: 'App\\Filament\\Hospital\\Widgets'
+            )
             ->widgets([
                 Widgets\AccountWidget::class,
             ])

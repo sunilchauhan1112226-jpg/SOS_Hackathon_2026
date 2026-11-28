@@ -40,9 +40,10 @@
                             <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight text-[#0f172a] mb-6">{{ $blog->title }}</h1>
                             <div class="prose max-w-none text-gray-700 leading-7">{!! $blog->content !!}</div>
                             <div class="mt-8 pt-6 border-t border-gray-100 flex items-center gap-3 text-sm font-semibold text-[#0f172a]">
-                                <img src="{{ asset('build/assets/user.png') }}" alt="Admin"
-                                    class="h-11 w-11 rounded-full object-cover bg-gray-100">
-                                <span class="min-w-0 break-all">admin@ewpes.edu.np</span>
+                                <span class="h-11 w-11 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 shrink-0" aria-label="Admin">
+                                    <i class="fa-solid fa-user text-lg" aria-hidden="true"></i>
+                                </span>
+                                <span class="min-w-0 break-all">admin@lifelive.com</span>
                             </div>
                         </div>
                     </article>
@@ -91,11 +92,7 @@
                         </section>
                     </aside>
                 </div>
-                <div class="flex justify-center mt-8">
-                    <a href="{{ route('home') }}" class="px-4 py-2 bg-[#0f172a] text-white hover:bg-[#dc2626] transition-colors text-center">
-                        Back to Home <i class="fa-regular fa-house ml-1" aria-hidden="true"></i>
-                    </a>
-                </div>
+
             </section>
         </main>
     </x-layout>

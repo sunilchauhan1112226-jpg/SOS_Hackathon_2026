@@ -64,7 +64,8 @@ Route::prefix('donor')->name('donor.')->group(function () {
     });
 
     Route::middleware(['auth', 'role:donor'])->group(function () {
-        Route::view('dashboard', 'dashboard.donor-dashboard')->name('dashboard');
+      Route::view('dashboard', 'dashboard.donar-dashboard')->name('dashboard');
+
 
         Route::get('hospital-request', [DonorHospitalRequestController::class, 'create'])
             ->name('hospital-request.create');

@@ -153,16 +153,18 @@
                                     Your single pint of blood can save up to three lives at local hospitals across Koshi Province.
                                 </p>
 
-                                <a href="#"
-                                    class="inline-block bg-gray-900 hover:bg-[#EF3D32] text-white text-xs font-bold uppercase tracking-wider px-6 py-3 transition mb-4 sm:mb-5">
-                                    EXPLORE
-                                </a>
+
 
                                 <div class="w-full h-40 sm:h-44 overflow-hidden bg-gray-100">
                                     <img src="{{ asset('imgs/her0-bg.jpeg') }}"
                                         alt="Blood Donation Camp in Nepal"
                                         class="w-full h-full object-cover object-center">
                                 </div>
+
+                                <a href="#"
+                                    class="inline-block mt-4 bg-gray-900 hover:bg-[#EF3D32] text-white text-xs font-bold uppercase tracking-wider px-6 py-3 transition mb-4 sm:mb-5">
+                                    EXPLORE
+                                </a>
 
                             </div>
                         </div>
@@ -385,7 +387,7 @@
                             <div class="w-10 h-1 bg-[#EF3D32]"></div>
                         </div>
 
-                        <a href="#"
+                        <a href="request-blood"
                             class="inline-flex items-center gap-2 bg-[#EF3D32] hover:bg-[#d63228] text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 transition self-start md:self-auto">
                             <i class="fa-solid fa-plus"></i>
                             <span>Post Blood Request</span>

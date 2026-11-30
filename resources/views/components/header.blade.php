@@ -77,7 +77,13 @@
                         @elseif (auth()->user()->isDonor())
                             <a href="{{ route('donor.dashboard') }}" class="hover:text-[#EF3D32] transition {{ request()->routeIs('donor.dashboard') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Donor Dashboard</a>
                         @else
-                            <a href="#" class="hover:text-[#EF3D32] transition">Profile</a>
+                            <li><a href="{{ route('receiver.login') }}" class="hover:text-[#EF3D32] transition {{ request()->routeIs('receiver.login') ? 'text-[#EF3D32]' : 'hover:text-[#EF3D32]' }}">Sign In</a></li>
+                    <li>
+                        <a href="{{ route('donor.register') }}"
+                            class="inline-block bg-[#EF3D32] hover:bg-[#d63228] text-white px-4 py-2.5 rounded-sm transition shadow-xs {{ request()->routeIs('donor.register') ? 'ring-2 ring-[#EF3D32]/40' : '' }}">
+                            Become a Donor
+                        </a>
+                    </li>
                         @endif
                     </li>
                     <li>

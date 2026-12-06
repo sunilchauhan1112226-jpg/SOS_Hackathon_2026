@@ -1,59 +1,205 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+LIFE LINK --- Blood Donation Management System
+LIFE LINK is a Laravel-based blood donation management application
+intended to connect people who need blood with donors and supporting
+hospitals. The project includes separate donor and receiver experiences,
+hospital-side donor request management, and Filament-powered
+administration panels.
+Project status: This README is based on the supplied project
+structure. Exact production configuration, credentials, and the
+complete feature workflow should be verified in the application before
+deployment.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Overview
+The codebase is organized around these main areas:
+- Public website: Home page, blood request page, blog listing and
+  blog details.
+- Donor experience: Donor registration and login views, plus a
+  donor dashboard.
+- Receiver experience: Receiver registration and login views, plus
+  a receiver dashboard.
+- Hospital panel: Filament resource for managing donor requests.
+- Admin panel: Filament resources for users, blood requests,
+  blogs, blog categories, and contact submissions.
+- Blood donor matching: A dedicated DonorMatchingService.
+- Role and status handling: Enums for user roles, user statuses,
+  blood groups, and request statuses.
+Technology
+The supplied project structure indicates the following stack:
+- PHP
+- Laravel
+- Laravel Blade
+- Filament
+- JavaScript
+- CSS
+- SQLite database file included in the project
+Check composer.json, package.json, and the environment configuration
+in your local copy for the exact installed versions and dependencies.
+Main application areas
+Public pages
+The Blade views include:
+- welcome.blade.php --- public landing page
+- request-blood.blade.php --- blood request page
+- blog.blade.php --- blog listing
+- blog-show.blade.php --- individual blog page
+- Shared header, footer, and layout components
+Donor and receiver
+Authentication views are located in resources/views/auth/:
+- Donor login and registration
+- Receiver login and registration
+Dashboard views are located in resources/views/dashboard/:
+- Donor dashboard
+- Receiver dashboard
+Authentication controllers are separated by role under
+app/Http/Controllers/Auth/.
+Filament panels
+The project contains two panel providers:
+- AdminPanelProvider.php
+- HospitalPanelProvider.php
+The admin resources cover:
+- Users
+- Blood requests
+- Blogs
+- Blog categories
+- Contact messages
+The hospital resources include donor request management.
 
-## About Laravel
+Panel URLs and access rules are defined by the Filament panel
+configuration and should be checked in the providers before use.
+Project structure
+app/
+├── Enums/                  # Blood group, role, status enums
+├── Filament/
+│   ├── Admin/Resources/    # Admin management resources
+│   └── Hospital/Resources/ # Hospital donor request resource
+├── Http/
+│   ├── Controllers/
+│   │   ├── Auth/           # Donor and receiver authentication
+│   │   └── Receiver/       # Receiver dashboard controller
+│   └── Middleware/         # Role access middleware
+├── Models/                 # Eloquent models
+├── Providers/Filament/     # Admin and hospital panel providers
+└── Services/
+    └── DonorMatchingService.php
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+database/
+├── migrations/
+├── seeders/
+└── database.sqlite
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+resources/
+├── css/
+├── js/
+└── views/
+    ├── auth/
+    ├── components/
+    ├── dashboard/
+    └── public page views
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+routes/
+└── web.php
+The repository also contains the usual Laravel bootstrap, config,
+public, storage, tests, and vendor directories.
+Getting started
+Requirements
+Install the runtime and tools required by the versions declared in your
+project's dependency files:
+- PHP and the PHP extensions required by Laravel and the installed
+  packages
+- Composer
+- Node.js and npm (for frontend asset workflows)
+- A database supported by the application's Laravel configuration
+Installation
+1. Clone the repository:
+   git clone <repository-url>
+   cd blood-donation
+2. Install PHP dependencies:
+   composer install
+3. Create your environment file:
+   cp .env.example .env
+   On Windows PowerShell, use:
+   Copy-Item .env.example .env
+4. Generate the application key:
+   php artisan key:generate
+5. Configure the database in .env.
+   The project tree includes database/database.sqlite. If you want to
+   use SQLite, ensure the file exists and configure the database
+   connection accordingly. Otherwise, configure the database
+   credentials for your chosen supported database.
+6. Run migrations:
+   php artisan migrate
+7. Install and build frontend assets if the project uses the npm build
+   workflow:
+   npm install
+   npm run build
+8. Start the development server:
+   php artisan serve
+Open the local URL shown by Artisan, usually http://127.0.0.1:8000.
+Database seeders
+The project contains:
+- DatabaseSeeder.php
+- AdminSeeder.php
+- Demoseeder.php
+Review these seeder files before running them to understand what records
+they create. If appropriate for your local environment, run:
+php artisan db:seed
+Do not assume default login credentials. Check the seeder implementation
+or create a user through the intended registration/admin workflow.
+Useful Laravel commands
+# Run database migrations
+php artisan migrate
 
-## Learning Laravel
+# Run seeders
+php artisan db:seed
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+# Clear cached application files
+php artisan optimize:clear
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# List registered routes
+php artisan route:list
 
-## Laravel Sponsors
+# Run automated tests
+php artisan test
+Important implementation areas
+  Area                                Location
+  User roles and statuses             app/Enums/
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+  Donor authentication                app/Http/Controllers/Auth/DonorAuthController.php
 
-### Premium Partners
+  Receiver authentication             app/Http/Controllers/Auth/ReceiverAuthController.php
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+  Receiver dashboard                  app/Http/Controllers/Receiver/ReceiverDashboardController.php
 
-## Contributing
+  Blood request handling              app/Http/Controllers/BloodRequestController.php
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+  Role middleware                     app/Http/Middleware/EnsureRole.php
 
-## Code of Conduct
+  Donor matching logic                app/Services/DonorMatchingService.php
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+  Admin panel setup                   app/Providers/Filament/AdminPanelProvider.php
 
-## Security Vulnerabilities
+  Hospital panel setup                app/Providers/Filament/HospitalPanelProvider.php
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+  Web routes                          routes/web.php
+Database migrations                 database/migrations/
+Development notes
+- Keep donor, receiver, hospital, and administrator permissions
+  separated.
+- Validate blood request and donor information on the server, not only
+  in browser-side JavaScript.
+- Protect personal information and restrict access to donor and
+  receiver records.
+- Verify matching rules and request status transitions with test data
+  before using the system operationally.
+- Never commit .env, real user data, credentials, or production
+  database backups to a public repository.
+Testing
+Run the existing test suite with:
+php artisan test
+The supplied project structure includes example feature and unit tests.
+Add tests for authentication, role authorization, blood request
+workflows, donor matching, and hospital/admin access as those workflows
+are developed.
+License
+No license information was included in the supplied project structure.
+Add a LICENSE file before distributing or publishing the project, and
+specify the terms under which it may be used.
